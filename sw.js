@@ -1,7 +1,7 @@
 
 // Nombre y versión de nuestra caché.
 
-const NOMBRE_CACHE = "micontroldegastos-v2";
+const NOMBRE_CACHE = "micontroldegastos-v3";
 
 
 // Archivos necesarios para funcionar sin Internet.
