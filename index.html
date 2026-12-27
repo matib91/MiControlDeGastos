@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi control de gastos</title>
+    <link rel="stylesheet" href="style.css">
+
+<!-- Configuración de la PWA -->
+<link rel="manifest" href="./manifest.json">
+
+<!-- Color principal de la aplicación -->
+<meta name="theme-color" content="#111827">
+
+<!-- Icono de la aplicación -->
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+<!-- Configuración para dispositivos Apple -->
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mis Finanzas">
+
+</head>
+
+<body>
+
+    <header class="cabecera-app">
+        <h1>Mis finanzas personales</h1>
+        <p>Tu dinero, bajo control.</p>
+    </header>
+
+
+    <section id="seccion-inicio" class="seccion-app activa">
+        <!-- Filtros temporales del dashboard -->
+        <div class="filtros-dashboard">
+
+            <h2>Período de análisis</h2>
+
+            <div class="selectores-periodo">
+
+                <div>
+                    <label for="dashboard-anio">Año</label>
+
+                    <select id="dashboard-anio">
+                        <option value="">Todos los años</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="dashboard-mes">Mes</label>
+
+                    <select id="dashboard-mes">
+                        <option value="">Todos los meses</option>
+                        <option value="01">Enero</option>
+                        <option value="02">Febrero</option>
+                        <option value="03">Marzo</option>
+                        <option value="04">Abril</option>
+                        <option value="05">Mayo</option>
+                        <option value="06">Junio</option>
+                        <option value="07">Julio</option>
+                        <option value="08">Agosto</option>
+                        <option value="09">Septiembre</option>
+                        <option value="10">Octubre</option>
+                        <option value="11">Noviembre</option>
+                        <option value="12">Diciembre</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button id="limpiar-dashboard">
+                Restablecer período
+            </button>
+
+        </div>
+
+
+        <h2>Resumen financiero</h2>
+
+        <div class="resumen-financiero">
+
+            <div class="tarjeta-kpi tarjeta-ingresos">
+                <p>Ingresos totales</p>
+                <h3><span id="total-ingresos">0,00 €</span></h3>
+            </div>
+
+            <div class="tarjeta-kpi tarjeta-gastos">
+                <p>Gastos totales</p>
+                <h3><span id="total-gastos">0,00 €</span></h3>
+            </div>
+
+            <div class="tarjeta-kpi tarjeta-saldo">
+                <p>Saldo disponible</p>
+                <h3><span id="saldo">0,00 €</span></h3>
+            </div>
+
+        </div>
+
+
+        <!-- Indicador de tasa de ahorro -->
+        <div class="tarjeta-ahorro">
+
+            <p>Tasa de ahorro</p>
+
+            <h3 id="tasa-ahorro">0.0 %</h3>
+
+            <div class="barra-ahorro">
+                <div id="progreso-ahorro"></div>
+            </div>
+
+            <small>Porcentaje de ingresos que conservás después de tus gastos.</small>
+
+        </div>
+
+
+        <!-- Gráfico de gastos por categoría -->
+        <div class="tarjeta-grafico">
+
+            <h2>Gastos por categoría</h2>
+
+            <div class="contenedor-grafico">
+                <canvas id="grafico-gastos"></canvas>
+            </div>
+
+        </div>
+
+
+        <!-- Gráfico de evolución mensual -->
+        <div class="tarjeta-grafico">
+
+            <h2>Evolución mensual</h2>
+
+            <div class="contenedor-grafico">
+                <canvas id="grafico-mensual"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- Sección de presupuestos mensuales -->
+    <section id="seccion-presupuestos" class="seccion-app seccion-presupuestos">
+
+        <h2>Presupuestos mensuales</h2>
+
+        <div class="tarjeta-presupuesto">
+
+            <h3>Configurar presupuesto</h3>
+
+            <label for="presupuesto-mes">Mes del presupuesto</label>
+            <input type="month" id="presupuesto-mes">
+
+            <label for="presupuesto-categoria">Categoría</label>
+            <select id="presupuesto-categoria">
+                <option value="">Selecciona una categoría</option>
+            </select>
+
+            <label for="presupuesto-importe">Presupuesto mensual (€)</label>
+            <input type="number" id="presupuesto-importe" placeholder="Ejemplo: 250" min="0.01" step="0.01">
+
+            <p id="mensaje-presupuesto"></p>
+
+            <button id="boton-guardar-presupuesto">
+                Guardar presupuesto
+            </button>
+
+        </div>
+
+        <div id="lista-presupuestos"></div>
+
+    </section>
+
+    <section id="seccion-movimientos" class="seccion-app">
+        <h2>Registrar movimiento</h2>
+
+        <select id="tipo">
+            <option value="ingreso">Ingreso</option>
+            <option value="gasto">Gasto</option>
+        </select>
+        <input type="text" id="descripcion" placeholder="Descripción">
+
+        <!-- Selector de categoría -->
+        <select id="categoria">
+            <option value="">Selecciona una categoría</option>
+        </select>
+
+        <!-- Fecha del movimiento -->
+        <input type="date" id="fecha">
+
+        <input type="number" id="importe" placeholder="Importe" step="0.01">
+        <p id="mensaje"></p>
+        <button id="boton-agregar">Agregar</button>
+
+        <button id="boton-cancelar" hidden>Cancelar edición</button>
+
+
+        <h2>Historial</h2>
+
+
+        <!-- Filtros del historial -->
+        <div id="filtros">
+
+            <input type="text" id="filtro-busqueda" placeholder="Buscar movimiento...">
+
+            <select id="filtro-tipo">
+                <option value="todos">Todos los movimientos</option>
+                <option value="ingreso">Ingresos</option>
+                <option value="gasto">Gastos</option>
+            </select>
+
+            <select id="filtro-categoria">
+                <option value="todas">Todas las categorías</option>
+            </select>
+
+            <label for="filtro-desde">Desde:</label>
+            <input type="date" id="filtro-desde">
+
+            <label for="filtro-hasta">Hasta:</label>
+            <input type="date" id="filtro-hasta">
+
+            <button id="boton-limpiar-filtros">
+                Limpiar filtros
+            </button>
+
+        </div>
+
+        <ul id="historial"></ul>
+    </section>
+
+
+    <section id="seccion-ajustes" class="seccion-app">
+
+        <h2>Ajustes</h2>
+
+
+        <!-- CONFIGURACIÓN DE APARIENCIA -->
+
+        <div class="tarjeta-apariencia">
+
+            <h3>Apariencia</h3>
+
+            <div class="fila-apariencia">
+
+                <div class="informacion-apariencia">
+
+                    <strong>Modo oscuro</strong>
+
+                    <span>
+                        Cambia la apariencia de la aplicación.
+                    </span>
+
+                </div>
+
+                <label class="interruptor-tema">
+
+                    <input type="checkbox" id="selectorTema" aria-label="Activar modo oscuro">
+
+                    <span class="deslizador-tema"></span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <div class="tarjeta-ajustes">
+
+            <h3>Gestión de datos</h3>
+
+            <p>Descarga tus ingresos y gastos para analizarlos
+                en Excel o Power BI.</p>
+
+            <button id="boton-exportar" class="boton-exportar">
+                Exportar movimientos a CSV
+            </button>
+
+        </div>
+
+
+        <div class="tarjeta-ajustes tarjeta-backup">
+
+            <h3>Copias de seguridad</h3>
+
+            <p>
+                Protegé tu información financiera guardando
+                una copia completa de tus datos.
+            </p>
+
+            <button id="boton-backup" class="boton-backup" type="button">
+
+                Crear copia de seguridad
+
+            </button>
+
+            <button id="boton-restaurar" class="boton-restaurar" type="button">
+
+                Restaurar copia de seguridad
+
+            </button>
+
+            <input type="file" id="archivo-restaurar" accept=".json,application/json" hidden>
+
+            <p id="mensaje-backup" role="status"></p>
+
+            <p id="mensaje-restauracion" role="status"></p>
+
+            <div id="acciones-restauracion" hidden>
+
+                <button id="boton-confirmar-restauracion" class="boton-confirmar-restauracion" type="button">
+
+                    Confirmar restauración
+
+                </button>
+
+                <button id="boton-cancelar-restauracion" class="boton-cancelar-restauracion" type="button">
+
+                    Cancelar
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+
+    </section>
+
+
+    <!-- Menú de navegación inferior -->
+    <nav class="navegacion-inferior" aria-label="Navegación principal">
+
+        <button type="button" class="boton-nav activo" data-seccion="inicio" aria-current="page">
+            <svg class="icono-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <path d="m3 10 9-7 9 7"></path>
+                <path d="M5 9v12h14V9"></path>
+                <path d="M9 21v-8h6v8"></path>
+
+            </svg>
+            <span>Inicio</span>
+        </button>
+
+        <button type="button" class="boton-nav" data-seccion="movimientos">
+            <svg class="icono-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <path d="M3 7h18"></path>
+                <path d="m17 3 4 4-4 4"></path>
+                <path d="M21 17H3"></path>
+                <path d="m7 13-4 4 4 4"></path>
+
+            </svg>
+            <span>Movimientos</span>
+        </button>
+
+        <button type="button" class="boton-nav" data-seccion="presupuestos">
+            <svg class="icono-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <rect x="3" y="5" width="18" height="15" rx="3"></rect>
+                <path d="M3 9h18"></path>
+                <path d="M16 15h2"></path>
+
+            </svg>
+            <span>Presupuestos</span>
+        </button>
+
+        <button type="button" class="boton-nav" data-seccion="ajustes">
+            <svg class="icono-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <path d="M12 2v3"></path>
+                <path d="M12 19v3"></path>
+                <path d="m4.93 4.93 2.12 2.12"></path>
+                <path d="m16.95 16.95 2.12 2.12"></path>
+                <path d="M2 12h3"></path>
+                <path d="M19 12h3"></path>
+                <path d="m4.93 19.07 2.12-2.12"></path>
+                <path d="m16.95 7.05 2.12-2.12"></path>
+                <circle cx="12" cy="12" r="7"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+
+            </svg>
+            <span>Ajustes</span>
+        </button>
+
+    </nav>
+
+   
+<!-- Librería de gráficos Chart.js local -->
+<script src="./libs/chart.umd.min.js"></script>
+
+<!-- Nuestro código JavaScript -->
+<script src="script.js"></script>
+
+
+<!-- Contenedor de notificaciones -->
+
+<div
+    id="contenedor-toast"
+    role="status"
+    aria-live="polite">
+</div>
+
+
+<!-- MODAL DE CONFIRMACIÓN -->
+
+<dialog id="modal-confirmacion"
+        aria-labelledby="modal-titulo"
+        aria-describedby="modal-mensaje">
+
+    <div class="modal-contenido">
+
+        <div id="modal-icono" class="modal-icono">
+            !
+        </div>
+
+        <h2 id="modal-titulo">
+            Confirmar acción
+        </h2>
+
+        <p id="modal-mensaje">
+            ¿Estás seguro de continuar?
+        </p>
+
+        <div class="modal-acciones">
+
+            <button type="button"
+                    id="modal-cancelar"
+                    class="modal-boton-cancelar"
+                    autofocus>
+                Cancelar
+            </button>
+
+            <button type="button"
+                    id="modal-confirmar"
+                    class="modal-boton-confirmar">
+                Confirmar
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>

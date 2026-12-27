@@ -1,0 +1,1849 @@
+/* ==============================
+   SISTEMA DE DISEÑO
+   ============================== */
+
+   :root {
+    --color-primario: #2563eb;
+    --color-primario-oscuro: #1e40af;
+    --color-fondo: #f5f7fb;
+    --color-superficie: #ffffff;
+    --color-texto: #0f172a;
+    --color-secundario: #64748b;
+    --color-ingreso: #15803d;
+    --color-gasto: #dc2626;
+
+    --radio-tarjeta: 18px;
+    --sombra-tarjeta: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #2563eb;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: white;
+    font-family: Arial, sans-serif;
+}
+
+#mensaje {
+    color: #b91c1c;
+    min-height: 1.2em;
+    margin: 0 0 10px 0;
+}
+
+#historial {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#historial li {
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* Estilo del botón eliminar */
+.boton-eliminar {
+    background-color: #dc2626;
+    color: white;
+    width: auto;
+    padding: 8px 14px;
+    font-size: 12px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 10px;
+    cursor: pointer;
+    display: block;
+}
+
+/* Efecto al pasar el mouse */
+.boton-eliminar:hover {
+    background-color: #b91c1c;
+}
+
+
+/* Estilo del botón editar */
+.boton-editar {
+    background-color: #2563eb;
+    color: white;
+    width: auto;
+    padding: 8px 14px;
+    font-size: 12px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 10px;
+    margin-right: 8px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.boton-editar:hover {
+    background-color: #1d4ed8;
+}
+
+/* Colocamos ambos botones en la misma línea */
+.boton-eliminar {
+    display: inline-block;
+}
+
+
+/* Contenedor de los botones del historial */
+.acciones-movimiento {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* Ajustamos los márgenes de los botones */
+.acciones-movimiento button {
+    margin: 0;
+}
+
+/* Botón cancelar edición */
+#boton-cancelar {
+    background-color: #64748b;
+    margin-top: 10px;
+}
+
+#boton-cancelar:hover {
+    background-color: #475569;
+}
+
+#boton-cancelar[hidden] {
+    display: none;
+}
+
+
+/* Contenedor del resumen financiero */
+.resumen-financiero {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* Estilo general de las tarjetas KPI */
+.tarjeta-kpi {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Nombre del indicador */
+.tarjeta-kpi p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 10px 0;
+}
+
+/* Valor del indicador */
+.tarjeta-kpi h3 {
+    font-size: 24px;
+    margin: 0;
+}
+
+/* Tarjeta de ingresos */
+.tarjeta-ingresos {
+    border-top: 4px solid #16a34a;
+}
+
+.tarjeta-ingresos h3 {
+    color: #16a34a;
+}
+
+/* Tarjeta de gastos */
+.tarjeta-gastos {
+    border-top: 4px solid #dc2626;
+}
+
+.tarjeta-gastos h3 {
+    color: #dc2626;
+}
+
+/* Tarjeta de saldo */
+.tarjeta-saldo {
+    border-top: 4px solid #2563eb;
+}
+
+.tarjeta-saldo h3 {
+    color: #2563eb;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+    .resumen-financiero {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Tarjeta de tasa de ahorro */
+.tarjeta-ahorro {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta-ahorro p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.tarjeta-ahorro h3 {
+    font-size: 30px;
+    color: #16a34a;
+    margin: 10px 0;
+}
+
+.tarjeta-ahorro small {
+    color: #64748b;
+}
+
+/* Fondo de la barra de progreso */
+.barra-ahorro {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+/* Parte dinámica de la barra */
+#progreso-ahorro {
+    width: 0%;
+    height: 100%;
+    background-color: #16a34a;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+
+/* Tarjeta de gráficos */
+.tarjeta-grafico {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta-grafico h2 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+/* Espacio disponible para el gráfico */
+.contenedor-grafico {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+
+/* Filtros temporales del dashboard */
+.filtros-dashboard {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.filtros-dashboard h2 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.selectores-periodo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.selectores-periodo label {
+    display: block;
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+#limpiar-dashboard {
+    background-color: #64748b;
+    margin-top: 10px;
+}
+
+#limpiar-dashboard:hover {
+    background-color: #475569;
+}
+
+
+/* ==============================
+   PRESUPUESTOS MENSUALES
+   ============================== */
+
+   .seccion-presupuestos {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.tarjeta-presupuesto {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.tarjeta-presupuesto h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.tarjeta-presupuesto label {
+    display: block;
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.tarjeta-presupuesto input,
+.tarjeta-presupuesto select {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+#mensaje-presupuesto {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+#lista-presupuestos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* Barra de progreso del presupuesto */
+.barra-presupuesto {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+/* Parte utilizada del presupuesto */
+.progreso-presupuesto {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* Texto del estado del presupuesto */
+.estado-presupuesto {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* Botón para eliminar presupuestos */
+.boton-eliminar-presupuesto {
+    background-color: #dc2626;
+    color: white;
+    width: auto;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Efecto al pasar el ratón por encima */
+.boton-eliminar-presupuesto:hover {
+    background-color: #b91c1c;
+}
+
+/* Botón para exportar movimientos */
+.boton-exportar {
+    background-color: #15803d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    width: 100%;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.boton-exportar:hover {
+    background-color: #166534;
+}
+
+
+/* ==============================
+   DISEÑO RESPONSIVE
+   ============================== */
+
+   * {
+    box-sizing: border-box;
+}
+
+/* Adaptación a tablets y móviles */
+@media screen and (max-width: 768px) {
+
+    body {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    button {
+        max-width: 100%;
+        min-height: 44px;
+    }
+
+    canvas {
+        max-width: 100%;
+    }
+
+    .tarjeta-presupuesto {
+        padding: 15px;
+    }
+
+    #historial li {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Adaptación a móviles pequeños */
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .tarjeta-presupuesto {
+        padding: 12px;
+    }
+
+    .boton-exportar {
+        font-size: 14px;
+    }
+}
+
+
+/* ==============================
+   NAVEGACIÓN DE LA APLICACIÓN
+   ============================== */
+
+/* Espacio inferior para que el menú no tape el contenido */
+body {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+
+/* Encabezado de la aplicación */
+.cabecera-app {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.cabecera-app p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Ocultamos las secciones por defecto */
+.seccion-app {
+    display: none;
+}
+
+/* Mostramos únicamente la sección activa */
+.seccion-app.activa {
+    display: block;
+}
+
+/* Barra de navegación inferior */
+.navegacion-inferior {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    background-color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 4px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid #e2e8f0;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+}
+
+/* Botones de navegación */
+.boton-nav {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background-color: transparent;
+    color: #64748b;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 2px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* Iconos del menú */
+.icono-nav {
+    font-size: 23px;
+}
+
+/* Sección seleccionada */
+.boton-nav.activo {
+    color: #2563eb;
+    background-color: #eff6ff;
+    font-weight: bold;
+}
+
+.boton-nav:hover {
+    background-color: #f1f5f9;
+}
+
+/* Tarjeta de ajustes */
+.tarjeta-ajustes {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta-ajustes h3 {
+    margin-top: 0;
+}
+
+.tarjeta-ajustes p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+
+/* ==============================
+   REDISEÑO DEL DASHBOARD
+   ============================== */
+
+   body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Arial, sans-serif;
+}
+
+/* Encabezado */
+
+.cabecera-app h1 {
+    color: var(--color-texto);
+    font-size: 26px;
+    letter-spacing: -0.8px;
+}
+
+/* Distribución de los indicadores */
+
+.resumen-financiero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Diseño general de las tarjetas */
+
+.tarjeta-kpi {
+    background-color: var(--color-superficie);
+    border: none;
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra-tarjeta);
+    padding: 18px;
+    min-width: 0;
+}
+
+.tarjeta-kpi p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.tarjeta-kpi h3 {
+    font-size: clamp(16px, 4.5vw, 24px);
+    overflow-wrap: anywhere;
+}
+
+/* Saldo disponible: indicador principal */
+
+.tarjeta-saldo {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1e40af
+    );
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.20);
+}
+
+.tarjeta-saldo p {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+.tarjeta-saldo h3 {
+    color: #ffffff;
+    font-size: 34px;
+    letter-spacing: -1px;
+}
+
+/* Tarjeta de ingresos */
+
+.tarjeta-ingresos h3 {
+    color: var(--color-ingreso);
+}
+
+/* Tarjeta de gastos */
+
+.tarjeta-gastos h3 {
+    color: var(--color-gasto);
+}
+
+/* Unificamos el diseño de las demás tarjetas */
+
+.tarjeta-ahorro,
+.tarjeta-grafico,
+.filtros-dashboard,
+.tarjeta-presupuesto,
+.tarjeta-ajustes {
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra-tarjeta);
+    background-color: var(--color-superficie);
+}
+
+.tarjeta-ahorro {
+    margin-bottom: 20px;
+}
+
+.barra-ahorro {
+    height: 8px;
+}
+
+
+/* ==============================
+   ICONOS Y NAVEGACIÓN PROFESIONAL
+   ============================== */
+
+   .icono-nav {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.navegacion-inferior {
+    background-color: var(--color-superficie);
+    border-top: 1px solid #e2e8f0;
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.05);
+    padding: 10px 6px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    gap: 4px;
+}
+
+.boton-nav {
+    color: var(--color-secundario);
+    background-color: transparent;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    gap: 6px;
+    padding: 10px 2px;
+    margin: 0;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.boton-nav.activo {
+    color: var(--color-primario);
+    background-color: #eff6ff;
+    font-weight: 600;
+}
+
+.boton-nav.activo .icono-nav {
+    transform: translateY(-2px);
+}
+
+.boton-nav:active .icono-nav {
+    transform: scale(0.90);
+}
+
+
+/* ==============================
+   HISTORIAL DE MOVIMIENTOS
+   ============================== */
+
+   #historial {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+/* Tarjeta individual */
+
+#historial .tarjeta-movimiento {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    background-color: var(--color-superficie);
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+/* Contenido principal */
+
+.movimiento-contenido {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Icono de categoría */
+
+.movimiento-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+/* Información del movimiento */
+
+.movimiento-informacion {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.movimiento-descripcion {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-texto);
+    overflow-wrap: anywhere;
+}
+
+.movimiento-categoria {
+    font-size: 12px;
+    color: var(--color-secundario);
+}
+
+.movimiento-fecha {
+    font-size: 11px;
+    color: var(--color-secundario);
+}
+
+/* Importe del movimiento */
+
+.movimiento-importe {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.importe-ingreso {
+    color: var(--color-ingreso);
+}
+
+.importe-gasto {
+    color: var(--color-gasto);
+}
+
+/* Botones del historial */
+
+#historial .tarjeta-movimiento button {
+    width: auto;
+    background-color: transparent;
+    color: var(--color-secundario);
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: none;
+    margin: 0;
+}
+
+#historial .tarjeta-movimiento button:hover {
+    background-color: #f1f5f9;
+}
+
+#historial .tarjeta-movimiento button:last-child {
+    color: var(--color-gasto);
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 380px) {
+
+    #historial .tarjeta-movimiento {
+        padding: 12px;
+    }
+
+    .movimiento-contenido {
+        gap: 8px;
+    }
+
+    .movimiento-icono {
+        width: 36px;
+        height: 36px;
+    }
+
+    .movimiento-importe {
+        font-size: 13px;
+    }
+
+    .movimiento-descripcion {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ==============================
+   ACCIONES DEL HISTORIAL
+   ============================== */
+
+   #historial .tarjeta-movimiento {
+    padding: 14px;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* Contenedor de los botones */
+
+.movimiento-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 6px;
+    margin-top: 0;
+}
+
+/* Diseño de los botones */
+
+#historial .tarjeta-movimiento button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    background-color: transparent;
+    padding: 8px 10px;
+    min-height: 44px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Tamaño de los iconos */
+
+.movimiento-acciones button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Botón editar */
+
+#historial .accion-editar {
+    color: var(--color-secundario);
+}
+
+#historial .accion-editar:hover {
+    color: var(--color-primario);
+    background-color: #eff6ff;
+}
+
+/* Botón eliminar */
+
+#historial .accion-eliminar {
+    color: var(--color-gasto);
+}
+
+#historial .accion-eliminar:hover {
+    background-color: #fee2e2;
+}
+
+
+
+/* ==============================
+   AGRUPACIÓN MENSUAL DEL HISTORIAL
+   ============================== */
+
+   #historial .encabezado-mes {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 10px 4px;
+    margin: 20px 0 8px;
+}
+
+#historial .encabezado-mes:first-child {
+    margin-top: 0;
+}
+
+.nombre-mes {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-texto);
+}
+
+.cantidad-mes {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-secundario);
+}
+
+/* Mensaje cuando no hay resultados */
+
+#historial .historial-vacio {
+    display: block;
+    padding: 24px 16px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-secundario);
+    background-color: var(--color-superficie);
+    border: none;
+    border-radius: 16px;
+    box-shadow: none;
+}
+
+
+/* ==============================
+   RESUMEN FINANCIERO MENSUAL
+   ============================== */
+
+   #historial .resumen-mensual-historial {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 10px;
+    margin-bottom: 12px;
+    background-color: var(--color-superficie);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.indicador-mensual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    text-align: center;
+}
+
+.indicador-mensual span {
+    font-size: 11px;
+    color: var(--color-secundario);
+}
+
+.indicador-mensual strong {
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.indicador-mensual:not(:last-child) {
+    border-right: 1px solid #e2e8f0;
+}
+
+@media (max-width: 380px) {
+
+    .indicador-mensual strong {
+        font-size: 11px;
+    }
+
+    .indicador-mensual span {
+        font-size: 10px;
+    }
+
+}
+
+
+
+/* ==============================
+   MODO OSCURO
+   ============================== */
+
+   body.modo-oscuro {
+
+    --color-fondo: #0f172a;
+    --color-superficie: #1e293b;
+    --color-texto: #f1f5f9;
+    --color-secundario: #94a3b8;
+    --color-primario: #60a5fa;
+    --color-ingreso: #4ade80;
+    --color-gasto: #f87171;
+    --color-borde: #334155;
+
+    --sombra-tarjeta:
+        0 4px 12px rgba(0, 0, 0, 0.15);
+
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+
+    color-scheme: dark;
+
+}
+
+/* Campos de formularios */
+
+body.modo-oscuro input,
+body.modo-oscuro select,
+body.modo-oscuro textarea {
+
+    background-color: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+
+}
+
+body.modo-oscuro input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+/* Textos y títulos */
+
+body.modo-oscuro h1,
+body.modo-oscuro h2,
+body.modo-oscuro h3 {
+
+    color: var(--color-texto);
+
+}
+
+/* Separadores y bordes */
+
+body.modo-oscuro .movimiento-acciones,
+body.modo-oscuro .resumen-mensual-historial,
+body.modo-oscuro .indicador-mensual {
+
+    border-color: #334155 !important;
+
+}
+
+/* Botones del historial */
+
+body.modo-oscuro #historial button:hover {
+
+    background-color: #334155;
+
+}
+
+/* Barras de presupuestos */
+
+body.modo-oscuro .barra-presupuesto {
+
+    background-color: #334155;
+
+}
+
+
+/* ==============================
+   SELECTOR DE APARIENCIA
+   ============================== */
+
+   .tarjeta-apariencia {
+
+    background-color: var(--color-superficie);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--sombra-tarjeta);
+
+}
+
+.tarjeta-apariencia h3 {
+
+    margin: 0 0 18px;
+    font-size: 17px;
+
+}
+
+.fila-apariencia {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+}
+
+.informacion-apariencia {
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+}
+
+.informacion-apariencia strong {
+
+    font-size: 14px;
+    color: var(--color-texto);
+
+}
+
+.informacion-apariencia span {
+
+    font-size: 12px;
+    color: var(--color-secundario);
+
+}
+
+/* Interruptor */
+
+.interruptor-tema {
+
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+    margin: 0;
+
+}
+
+.interruptor-tema input {
+
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+
+}
+
+.deslizador-tema {
+
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background-color: #94a3b8;
+    border-radius: 30px;
+    transition: 0.25s;
+
+}
+
+.deslizador-tema::before {
+
+    position: absolute;
+    content: "";
+    width: 22px;
+    height: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.25s;
+
+}
+
+.interruptor-tema input:checked + .deslizador-tema {
+
+    background-color: #2563eb;
+
+}
+
+.interruptor-tema input:checked + .deslizador-tema::before {
+
+    transform: translateX(20px);
+
+}
+
+.interruptor-tema input:focus-visible + .deslizador-tema {
+
+    outline: 2px solid #60a5fa;
+    outline-offset: 4px;
+
+}
+
+
+
+/* ==============================
+   MEJORAS DEL MODO OSCURO
+   ============================== */
+
+   body.modo-oscuro {
+    --color-secundario: #a8b5c7;
+    --color-ingreso: #4ade80;
+    --color-gasto: #f87171;
+}
+
+/* Textos secundarios */
+
+body.modo-oscuro .cabecera-app p,
+body.modo-oscuro .tarjeta-kpi p,
+body.modo-oscuro .tarjeta-ahorro p,
+body.modo-oscuro .tarjeta-ahorro small,
+body.modo-oscuro .tarjeta-ajustes p,
+body.modo-oscuro .selectores-periodo label,
+body.modo-oscuro .tarjeta-presupuesto label {
+    color: var(--color-secundario);
+}
+
+/* Tarjetas del resumen financiero */
+
+body.modo-oscuro .tarjeta-ingresos h3 {
+    color: var(--color-ingreso);
+}
+
+body.modo-oscuro .tarjeta-gastos h3 {
+    color: var(--color-gasto);
+}
+
+body.modo-oscuro .tarjeta-saldo h3 {
+    color: #ffffff;
+}
+
+body.modo-oscuro .tarjeta-saldo p {
+    color: #dbeafe;
+}
+
+/* Barras de progreso */
+
+body.modo-oscuro .barra-ahorro,
+body.modo-oscuro .barra-presupuesto {
+    background-color: #334155;
+}
+
+body.modo-oscuro #progreso-ahorro {
+    background-color: #4ade80;
+}
+
+/* Navegación inferior */
+
+body.modo-oscuro .navegacion-inferior {
+    background-color: #1e293b;
+    border-top-color: #334155;
+}
+
+body.modo-oscuro .boton-nav {
+    color: #a8b5c7;
+    background-color: transparent;
+}
+
+body.modo-oscuro .boton-nav.activo {
+    background-color: #1e3a5f;
+    color: #60a5fa;
+}
+
+body.modo-oscuro .boton-nav:hover {
+    background-color: #334155;
+}
+
+body.modo-oscuro .boton-nav.activo:hover {
+    background-color: #1e3a5f;
+}
+
+/* Importes del historial */
+
+body.modo-oscuro .importe-ingreso {
+    color: #4ade80;
+}
+
+body.modo-oscuro .importe-gasto {
+    color: #f87171;
+}
+
+/* Botones del historial */
+
+body.modo-oscuro #historial .accion-editar {
+    color: #a8b5c7;
+}
+
+body.modo-oscuro #historial .accion-eliminar {
+    color: #f87171;
+}
+
+/* Separadores */
+
+body.modo-oscuro .movimiento-acciones,
+body.modo-oscuro #historial .resumen-mensual-historial,
+body.modo-oscuro .indicador-mensual {
+    border-color: #334155;
+}
+
+
+
+/* ==============================
+   COPIAS DE SEGURIDAD
+   ============================== */
+
+   .boton-backup {
+    width: 100%;
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.boton-backup:hover {
+    background-color: #1d4ed8;
+}
+
+#mensaje-backup {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+#mensaje-backup:empty {
+    display: none;
+}
+
+body.modo-oscuro .boton-backup {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+body.modo-oscuro .boton-backup:hover {
+    background-color: #1d4ed8;
+}
+
+
+
+/* Confirmación de copia de seguridad */
+
+#mensaje-backup.mensaje-backup-exito {
+    background-color: #dcfce7;
+    color: #15803d;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+    text-align: center;
+}
+
+body.modo-oscuro #mensaje-backup.mensaje-backup-exito {
+    background-color: #14532d;
+    color: #86efac;
+}
+
+
+
+/* ==============================
+   RESTAURACIÓN DE DATOS
+   ============================== */
+
+   .boton-restaurar {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background-color: transparent;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.boton-restaurar:hover {
+    background-color: #eff6ff;
+}
+
+#archivo-restaurar[hidden] {
+    display: none;
+}
+
+#mensaje-restauracion {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+#mensaje-restauracion:empty {
+    display: none;
+}
+
+/* Modo oscuro */
+
+body.modo-oscuro .boton-restaurar {
+    color: #93c5fd;
+    border-color: #60a5fa;
+    background-color: transparent;
+}
+
+body.modo-oscuro .boton-restaurar:hover {
+    background-color: #1e3a5f;
+}
+
+
+/* ==============================
+   VALIDACIÓN DE COPIAS
+   ============================== */
+
+   #mensaje-restauracion {
+    white-space: pre-line;
+}
+
+/* Archivo válido */
+
+#mensaje-restauracion.mensaje-restauracion-exito {
+    background-color: #dcfce7;
+    color: #15803d;
+    padding: 14px;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+/* Archivo incorrecto */
+
+#mensaje-restauracion.mensaje-restauracion-error {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 14px;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+/* Modo oscuro */
+
+body.modo-oscuro
+#mensaje-restauracion.mensaje-restauracion-exito {
+    background-color: #14532d;
+    color: #86efac;
+}
+
+body.modo-oscuro
+#mensaje-restauracion.mensaje-restauracion-error {
+    background-color: #450a0a;
+    color: #fca5a5;
+}
+
+
+/* ==============================
+   CONFIRMACIÓN DE RESTAURACIÓN
+   ============================== */
+
+   #acciones-restauracion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+#acciones-restauracion[hidden] {
+    display: none;
+}
+
+.boton-confirmar-restauracion {
+    width: 100%;
+    padding: 14px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.boton-confirmar-restauracion:hover {
+    background-color: #1d4ed8;
+}
+
+.boton-cancelar-restauracion {
+    width: 100%;
+    padding: 14px;
+    background-color: transparent;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.boton-cancelar-restauracion:hover {
+    background-color: #f1f5f9;
+}
+
+body.modo-oscuro .boton-cancelar-restauracion {
+    color: #a8b5c7;
+    border-color: #475569;
+}
+
+body.modo-oscuro .boton-cancelar-restauracion:hover {
+    background-color: #334155;
+}
+
+
+
+/* ==============================
+   NOTIFICACIONES TOAST
+   ============================== */
+
+   #contenedor-toast {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 420px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: #ffffff;
+    color: #0f172a;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    pointer-events: auto;
+    animation: entradaToast 0.3s ease;
+}
+
+.toast-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.toast-icono svg {
+    width: 24px;
+    height: 24px;
+}
+
+.toast-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-titulo {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.toast-mensaje {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.toast-cerrar {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 4px;
+    width: auto;
+    margin: 0;
+}
+
+.toast-exito .toast-icono {
+    color: #16a34a;
+}
+
+.toast-error .toast-icono {
+    color: #dc2626;
+}
+
+.toast-info .toast-icono {
+    color: #2563eb;
+}
+
+.toast-advertencia .toast-icono {
+    color: #d97706;
+}
+
+/* Animación de entrada */
+
+@keyframes entradaToast {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modo oscuro */
+
+body.modo-oscuro .toast {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+body.modo-oscuro .toast-mensaje {
+    color: #cbd5e1;
+}
+
+body.modo-oscuro .toast-exito .toast-icono {
+    color: #4ade80;
+}
+
+body.modo-oscuro .toast-error .toast-icono {
+    color: #f87171;
+}
+
+body.modo-oscuro .toast-info .toast-icono {
+    color: #60a5fa;
+}
+
+body.modo-oscuro .toast-advertencia .toast-icono {
+    color: #fbbf24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        animation: none;
+    }
+}
+
+
+/* ==============================
+   MODAL DE CONFIRMACIÓN
+   ============================== */
+
+   #modal-confirmacion {
+    width: calc(100% - 40px);
+    max-width: 380px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #1e293b;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    margin: auto;
+    box-sizing: border-box;
+}
+
+#modal-confirmacion::backdrop {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.modal-contenido {
+    padding: 28px 24px;
+    text-align: center;
+}
+
+.modal-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#modal-titulo {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+#modal-mensaje {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0 0 24px;
+}
+
+.modal-acciones {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-acciones button {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-boton-cancelar {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.modal-boton-confirmar {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.modal-boton-cancelar:hover {
+    background: #cbd5e1;
+}
+
+.modal-boton-confirmar:hover {
+    background: #b91c1c;
+}
+
+/* MODAL EN MODO OSCURO */
+
+body.modo-oscuro #modal-confirmacion {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.modo-oscuro #modal-mensaje {
+    color: #94a3b8;
+}
+
+body.modo-oscuro .modal-icono {
+    background: #450a0a;
+    color: #f87171;
+}
+
+body.modo-oscuro .modal-boton-cancelar {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+body.modo-oscuro .modal-boton-cancelar:hover {
+    background: #475569;
+}
