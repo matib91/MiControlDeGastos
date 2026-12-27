@@ -2533,44 +2533,27 @@ const botonBackup = document.getElementById("boton-backup");
 const mensajeBackup = document.getElementById("mensaje-backup");
 
 
-function crearCopiaSeguridad() {
+
+async function crearCopiaSeguridad() {
 
     try {
 
         // Creamos un objeto con los datos de la aplicación.
 
         const copia = {
-
             aplicacion: "Mis finanzas personales",
-
             version: 1,
-
             fechaCreacion: new Date().toISOString(),
-
             movimientos: movimientos,
-
             presupuestos: presupuestos,
-
             preferencias: {
-
                 tema: localStorage.getItem("temaFinanzas") || "claro"
-
             }
-
         };
 
-        // Convertimos el objeto en formato JSON.
+        // Convertimos los datos a formato JSON.
 
         const contenidoJSON = JSON.stringify(copia, null, 2);
-
-        // Creamos el archivo descargable.
-
-        const archivo = new Blob(
-            [contenidoJSON],
-            { type: "application/json" }
-        );
-
-        const url = URL.createObjectURL(archivo);
 
         // Generamos el nombre del archivo.
 
@@ -2585,7 +2568,87 @@ function crearCopiaSeguridad() {
         const nombreArchivo =
             `mis-finanzas-backup-${anio}-${mes}-${dia}.json`;
 
-        // Iniciamos la descarga.
+        // Creamos el archivo de copia de seguridad.
+
+        const archivo = new File(
+            [contenidoJSON],
+            nombreArchivo,
+            { type: "application/json" }
+        );
+
+        // Detectamos dispositivos móviles de Apple.
+
+        const esDispositivoApple =
+            /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (
+                navigator.platform === "MacIntel" &&
+                navigator.maxTouchPoints > 1
+            );
+
+        // Comprobamos si podemos compartir archivos.
+
+        const puedeCompartir =
+            esDispositivoApple &&
+            typeof navigator.share === "function" &&
+            typeof navigator.canShare === "function" &&
+            navigator.canShare({ files: [archivo] });
+
+        // En iPhone o iPad abrimos el menú nativo.
+
+        if (puedeCompartir) {
+
+            try {
+
+                await navigator.share({
+                    files: [archivo]
+                });
+
+                mensajeBackup.textContent =
+                    "Archivo compartido correctamente. Verificá dónde lo guardaste.";
+
+                mensajeBackup.className = "mensaje-backup-exito";
+
+                mostrarToast(
+                    "Copia de seguridad generada",
+                    "Verificá que el archivo esté en la ubicación elegida.",
+                    "exito"
+                );
+
+                return;
+
+            } catch (error) {
+
+                if (error.name === "AbortError") {
+
+                    mensajeBackup.textContent =
+                        "Se canceló la operación o no se seleccionó un destino.";
+
+                    mensajeBackup.className = "";
+
+                    mostrarToast(
+                        "Operación cancelada",
+                        "Tus datos permanecen intactos.",
+                        "info"
+                    );
+
+                    return;
+
+                }
+
+                // Si no se puede compartir, intentamos descargar.
+
+                console.warn(
+                    "No se pudo compartir el archivo.",
+                    error
+                );
+
+            }
+
+        }
+
+        // Descarga tradicional para Windows y otros dispositivos.
+
+        const url = URL.createObjectURL(archivo);
 
         const enlace = document.createElement("a");
 
@@ -2603,14 +2666,10 @@ function crearCopiaSeguridad() {
             URL.revokeObjectURL(url);
         }, 1000);
 
-        // Mostramos un mensaje informativo.
-
         mensajeBackup.textContent =
-            "Copia de seguridad generada correctamente.";
+            "Descarga iniciada. Verificá que el archivo se haya guardado.";
 
         mensajeBackup.className = "mensaje-backup-exito";
-
-        // Mostramos la notificación de éxito.
 
         mostrarToast(
             "Copia de seguridad generada",
@@ -2630,8 +2689,6 @@ function crearCopiaSeguridad() {
 
         mensajeBackup.className = "mensaje-backup-error";
 
-        // Mostramos la notificación de error.
-
         mostrarToast(
             "Error en la copia de seguridad",
             "No se pudo generar el archivo. Intentá nuevamente.",
@@ -2646,7 +2703,6 @@ function crearCopiaSeguridad() {
 // Detectamos el clic del usuario.
 
 botonBackup.addEventListener("click", crearCopiaSeguridad);
-
 
 // ==============================
 // RESTAURACIÓN DE DATOS
